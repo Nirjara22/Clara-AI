@@ -1,13 +1,8 @@
-Copilot said: # Clara RAG - Advanced AI Education
+# Clara RAG - Advanced AI Education
 Clara RAG - Advanced AI Education Platform
 By Medhavatika EdLabs 🎓
 
-![Next.js](https://img.shields.io/badge/Next.js-16.2.4-black?style=flat-square&logo=next.js) ![React](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react) ![LangChain](https://img.shields.io/badge/LangChain-AI%20Framework-green?style=flat-square) ![Groq](https://img.shields.io/badge/Groq-Fast%20LLM-orange?style=flat-square) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.0-38B2AC?style=flat-square&logo=tailwind-css) ![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
-
 A comprehensive AI-powered educational platform that leverages advanced language models, retrieval-augmented generation (RAG), and Google Drive integration to provide personalized learning assistance.
-
-📸 Screenshots
-![Clara RAG Home](https://via.placeholder.com/800x600?text=Clara+RAG+Home+Page) ![Chat Interface](https://via.placeholder.com/800x600?text=Chat+Interface) ![Question Generator](https://via.placeholder.com/800x600?text=Question+Generator)
 
 🌟 Features
 7 Powerful AI Tools
@@ -46,6 +41,81 @@ Similar problem suggestions
 Create concept visualizations
 Generate diagrams and illustrations
 Educational imagery on demand
+
+Copilot said: # Complete npm Packages Installation Guide Here's the
+Complete npm Packages Installation Guide
+Here's the complete list of all packages used in Clara RAG with installation commands:
+
+1. Core Dependencies
+bash
+# Next.js Framework
+npm install next@16.2.4
+
+# React
+npm install react@19 react-dom@19
+
+# TypeScript (Optional but recommended)
+npm install --save-dev typescript @types/react @types/node
+2. LangChain & AI Framework
+bash
+# LangChain Core
+npm install langchain
+
+# LangChain OpenAI Integration (For Groq)
+npm install @langchain/openai
+
+# LangChain Core Abstractions
+npm install @langchain/core
+
+# LangChain Community Integrations
+npm install @langchain/community
+3. LLM & API Integration
+bash
+# OpenAI SDK (For Groq API)
+npm install openai
+
+# Axios for HTTP requests
+npm install axios
+4. Styling & CSS
+bash
+# Tailwind CSS v4
+npm install --save-dev tailwindcss@latest
+
+# Tailwind CSS PostCSS Plugin
+npm install --save-dev @tailwindcss/postcss
+
+# PostCSS
+npm install --save-dev postcss
+
+# Autoprefixer
+npm install --save-dev autoprefixer
+5. Build Tools & Optimization
+bash
+# ESLint for code quality
+npm install --save-dev eslint eslint-config-next
+
+# Prettier for code formatting
+npm install --save-dev prettier
+
+# dotenv for environment variables
+npm install dotenv
+6. Google Drive Integration (Optional)
+bash
+# Google Auth Library
+npm install google-auth-library
+
+# Google Drive API
+npm install googleapis
+7. Image Generation (Optional)
+bash
+# Hugging Face API
+npm install @huggingface/inference
+8. Vector Database (Optional - Future)
+bash
+# Pinecone Vector DB
+npm install @pinecone-database/pinecone
+
+
 🚀 Tech Stack
 Frontend
 Next.js 16.2.4 - React Framework with SSR & optimization
