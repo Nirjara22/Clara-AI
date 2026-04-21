@@ -190,64 +190,7 @@ bash
 npm run dev
 The application will be available at http://localhost:3000
 
-📁 Project Structure
-Code
-clara-rag/
-├── src/
-│   └── app/
-│       ├── api/                          # Backend API routes
-│       │   ├── chat/route.js            # Chat endpoint
-│       │   ├── pyq-generator/route.js   # Question generation
-│       │   ├── mistake-analyzer/route.js # Mistake analysis
-│       │   ├── mindmap-generator/route.js # Mind map generation
-│       │   ├── textbook-notes/route.js  # Note conversion
-│       │   ├── homework-help/route.js   # Homework assistance
-│       │   └── image-gen/route.js       # Image generation
-│       │
-│       ├── components/                   # React components
-│       │   ├── Sidebar.js               # Navigation sidebar
-│       │   ├── ChatInterface.js         # Chat UI
-│       │   ├── PYQGenerator.js          # Question generator
-│       │   ├── MistakeAnalyzer.js       # Mistake analysis UI
-│       │   ├── MindMapGenerator.js      # Mind map UI
-│       │   ├── HomeworkHelp.js          # Homework UI
-│       │   ├── TextbookNotes.js         # Notes conversion UI
-│       │   └── ImageGenerator.js        # Image generation UI
-│       │
-│       ├── lib/                          # Utility functions
-│       │   ├── langchain-setup.js       # LangChain initialization
-│       │   ├── rag-chain.js             # RAG chain logic
-│       │   └── gdrive-client.js         # Google Drive integration
-│       │
-│       ├── utils/                        # Helper functions
-│       │   ├── groq.js                  # Groq API wrapper
-│       │   └── text-splitters.js        # Text chunking
-│       │
-│       ├── styles/                       # Global styles
-│       │   └── globals.css              # Tailwind + custom CSS
-│       │
-│       ├── layout.js                     # Root layout
-│       ├── page.js                       # Home page
-│       ├── chat/page.js                 # Chat page
-│       ├── pyq/page.js                  # PYQ page
-│       ├── mistakes/page.js             # Mistakes page
-│       ├── mindmap/page.js              # Mind map page
-│       ├── textbook/page.js             # Textbook notes page
-│       ├── homework/page.js             # Homework page
-│       └── image-gen/page.js            # Image generation page
-│
-├── public/                               # Static assets
-├── .env.local                            # Environment variables
-├── .env.example                          # Environment template
-├── jsconfig.json                         # JavaScript config
-├── next.config.js                        # Next.js config
-├── tailwind.config.js                    # Tailwind config
-├── postcss.config.js                     # PostCSS config
-├── package.json                          # Dependencies
-├── package-lock.json                     # Dependency lock
-├── README.md                             # This file
-└── LICENSE                               # MIT License
-🎯 Usage Guide
+
 1. Home Page
 Overview of all 7 AI tools
 Feature highlights
