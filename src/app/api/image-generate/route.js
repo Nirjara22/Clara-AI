@@ -10,8 +10,10 @@ export async function POST(request) {
 
     const imageBlob = await generateImage(prompt);
     const buffer = await imageBlob.arrayBuffer();
-    const base64 = Buffer.from(buffer).toString("base64");
-    const imageUrl = `data:image/png;base64,${base64}`;
+const base64 = Buffer.from(buffer).toString("base64");
+
+// sometimes HF returns jpeg, not png
+const imageUrl = `data:image/jpeg;base64,${base64}`;
 
     return Response.json({
       success: true,

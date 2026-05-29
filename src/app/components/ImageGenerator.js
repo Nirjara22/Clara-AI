@@ -9,29 +9,44 @@ export default function ImageGenerator() {
   const [loading, setLoading] = useState(false);
   const [numImages, setNumImages] = useState(1);
 
-  const mockImages = [
-    '/api/placeholder?w=400&h=400',
-    '/api/placeholder?w=400&h=400',
-    '/api/placeholder?w=400&h=400',
-  ];
-
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!prompt.trim()) {
       alert('Please enter a prompt');
       return;
     }
 
     setLoading(true);
+
     try {
-      // Mock implementation - replace with actual API
-      setTimeout(() => {
-        setImages(mockImages.slice(0, numImages));
-        setLoading(false);
-      }, 2000);
+      const generatedImages = [];
+
+      for (let i = 0; i < numImages; i++) {
+        const response = await fetch('/api/image-generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ prompt }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to generate image');
+        }
+
+        if (data.imageUrl) {
+          generatedImages.push(data.imageUrl);
+        }
+      }
+
+      setImages(generatedImages);
     } catch (error) {
       console.error('Error:', error);
-      alert('Error generating images');
+      alert(error.message || 'Error generating images');
+    } finally {
       setLoading(false);
     }
   };
@@ -39,18 +54,15 @@ export default function ImageGenerator() {
   return (
     <div className="page-container">
       <div className="container-max">
-        {/* Header */}
         <div className="mb-8 animate-slideInDown">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">🎨 Image Generator</h1>
           <p className="text-gray-600">Create concept visualizations and diagrams</p>
         </div>
 
-        {/* Input Section */}
         <div className="card mb-8 animate-slideInUp">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">Generate Images</h2>
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Prompt */}
             <div className="input-group">
               <label className="input-label">✍️ Describe What You Want</label>
               <textarea
@@ -65,7 +77,6 @@ export default function ImageGenerator() {
               </p>
             </div>
 
-            {/* Number of Images */}
             <div className="input-group">
               <label className="input-label">🖼️ Number of Images</label>
               <div className="flex gap-4">
@@ -101,25 +112,34 @@ export default function ImageGenerator() {
           </form>
         </div>
 
-        {/* Gallery */}
         {images.length > 0 && (
           <div className="animate-fadeIn">
             <h2 className="text-2xl font-bold mb-6 text-gray-900">📸 Generated Images</h2>
             <div className="grid-auto gap-6">
               {images.map((img, idx) => (
                 <div key={idx} className="card overflow-hidden group">
-                  <div className="bg-gray-200 h-64 flex items-center justify-center text-6xl relative overflow-hidden">
-                    🖼️
-                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 group-hover:opacity-0 transition"></div>
+                  <div className="bg-gray-200 h-64 relative overflow-hidden rounded-lg">
+                    <Image
+                      src={img}
+                      alt={`Generated image ${idx + 1}`}
+                      fill
+                      unoptimized
+                      className="object-contain"
+                    />
                   </div>
+
                   <div className="p-4 space-y-3">
                     <h3 className="font-bold text-gray-900">Generated Image {idx + 1}</h3>
                     <p className="text-sm text-gray-600 line-clamp-2">{prompt}</p>
                     <div className="flex gap-2">
-                      <button className="btn btn-primary flex-1">
+                      <a
+                        href={img}
+                        download={`generated-image-${idx + 1}.png`}
+                        className="btn btn-primary flex-1 text-center"
+                      >
                         ⬇️ Download
-                      </button>
-                      <button className="btn btn-secondary flex-1">
+                      </a>
+                      <button className="btn btn-secondary flex-1" type="button">
                         ➕ Variations
                       </button>
                     </div>
@@ -130,7 +150,6 @@ export default function ImageGenerator() {
           </div>
         )}
 
-        {/* Tips */}
         {!images.length && !loading && (
           <div className="card bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200 text-center animate-fadeIn">
             <div className="text-6xl mb-4">🎨</div>

@@ -1,19 +1,18 @@
-import { InferenceClient } from "@huggingface/inference";
-
-const hf = new InferenceClient(process.env.HF_TOKEN);
-
 export const generateImage = async (prompt) => {
   try {
-    const image = await hf.textToImage({
-      inputs: prompt,
-      model: "stabilityai/stable-diffusion-xl-base-1.0",
-    });
+    const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}`;
 
-    return image;
+    const response = await fetch(imageUrl);
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch image");
+    }
+
+    const imageBlob = await response.blob();
+    return imageBlob;
+
   } catch (error) {
-    console.error("HuggingFace Error:", error);
+    console.error("Image Error:", error);
     throw error;
   }
 };
-
-export default hf;
